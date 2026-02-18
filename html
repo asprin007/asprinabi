@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Simple Website</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:90vh;
+    background:linear-gradient(to right,#3498db,#8e44ad);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:white;
+    color:#333;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:50px;
+    text-align:center;
+}
+
+.projects{
+    background:#f4f4f4;
+}
+
+.card{
+    background:white;
+    margin:15px;
+    padding:20px;
+    display:inline-block;
+    width:250px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ===== CONTACT ===== */
+input, textarea{
+    width:80%;
+    padding:10px;
+    margin:10px;
+}
+
+button.submit{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+    <h2>MyWebsite</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+    <h1>Welcome to My Website</h1>
+    <p>I am learning Web Development 🚀</p>
+    <button onclick="showMessage()">Click Me</button>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        Hello! I am a frontend developer learning HTML, CSS and JavaScript.
+        I love creating simple and beautiful websites.
+    </p>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="projects" id="projects">
+    <h2>My Projects</h2>
+
+    <div class="card">
+        <h3>Project 1</h3>
+        <p>Portfolio Website</p>
+    </div>
+
+    <div class="card">
+        <h3>Project 2</h3>
+        <p>Expense Tracker</p>
+    </div>
+
+    <div class="card">
+        <h3>Project 3</h3>
+        <p>Task Manager</p>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Your Name" required><br>
+        <input type="email" id="email" placeholder="Your Email" required><br>
+        <textarea id="message" placeholder="Your Message" required></textarea><br>
+        <button class="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>© 2026 MyWebsite | Made with ❤️</p>
+</footer>
+
+<script>
+/* BUTTON ACTION */
+function showMessage(){
+    alert("Welcome! Thanks for visiting my website 😊");
+}
+
+/* FORM SUBMIT */
+function submitForm(event){
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    alert("Thank you " + name + "! Your message has been sent.");
+
+    document.querySelector("form").reset();
+}
+</script>
+
+</body>
+</html>
